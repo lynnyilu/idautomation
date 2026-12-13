@@ -1928,7 +1928,8 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description="ID Document Downloader + WMS Uploader")
     src = parser.add_mutually_exclusive_group()
     src.add_argument("--xlsx", metavar="FILE",
-                     help="Path to xlsx containing tracking numbers (default: testorders.xlsx)")
+                     help="Path to xlsx containing tracking numbers "
+                          "(default with no source flag: every waybill in phones.txt)")
     src.add_argument("--start", metavar="NUM",
                      help="First tracking number in a range, e.g. JR25135001E")
     src.add_argument("--from-log", metavar="FILE",
@@ -1963,9 +1964,12 @@ async def main() -> None:
                 )
         except ValueError as exc:
             parser.error(str(exc))
+    elif args.xlsx:
+        numbers = get_tracking_numbers(Path(args.xlsx))
     else:
-        xlsx_path = Path(args.xlsx) if args.xlsx else XLSX_PATH
-        numbers = get_tracking_numbers(xlsx_path)
+        numbers = list(phones_map)
+        if numbers:
+            logger.info(f"Using all {len(numbers)} waybill(s) from phones.txt")
 
     numbers = list(dict.fromkeys(
         resolve_waybill(num, phones_map)[0] for num in numbers

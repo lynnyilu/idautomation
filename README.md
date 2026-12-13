@@ -40,7 +40,7 @@ playwright install chromium
 
 | Setting | Default | Description |
 |---|---|---|
-| `XLSX_PATH` | `testorders.xlsx` | Full path to the Excel file containing tracking numbers |
+| `XLSX_PATH` | `testorders.xlsx` | Unused now that `--xlsx` needs an explicit path (kept for reference) |
 | `OUTPUT_DIR` | `C:\Users\Lynn\Documents\JJ\身份证` | Root folder where ID images are saved (dated subfolders inside) |
 | `CHROME_PROFILE_DIR` | `chrome_profile\` | Folder where your login session is stored |
 | `PHONES_PATH` | `phones.txt` | Waybill → name/mobile lookup, pasted in before each run |
@@ -58,9 +58,13 @@ WMS API credentials (`API_CONSIGNOR`, `API_TOKEN`) also live at the top of `auto
 
 ## Running
 
-**From an Excel file (default):**
+**Every waybill in `phones.txt` (default):**
 ```
 python automation.py
+```
+
+**From an Excel file:**
+```
 python automation.py --xlsx path\to\orders.xlsx
 ```
 
